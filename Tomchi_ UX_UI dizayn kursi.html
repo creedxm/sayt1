@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tomchi: UX/UI dizayn kursi</title>
+<meta name="claude:search" content="An Uzbek-language UX/UI design learning site with liquid animations. It has a lesson list with progress tracking, a colour contrast checker, a type scale tool and a short quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--card:#fff;--ink:#17123f;--mut:#57537d;--blue:#4b35f5;--pink:#ff5fa2;--mint:#3ee6c1;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0b2b;--card:#1b1545;--ink:#f1efff;--mut:#b3aede;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f0b2b;--card:#1b1545;--ink:#f1efff;--mut:#b3aede;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+h2{font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:24px}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+nav b{font:700 1.2rem Unbounded,sans-serif;margin-right:auto}
+a{color:inherit;text-decoration:none;font-weight:500}
+button,.btn,input,select{font:inherit;color:var(--ink)}
+button,.btn{position:relative;overflow:hidden;z-index:0;border:2px solid var(--blue);background:none;border-radius:99px;padding:9px 22px;cursor:pointer;font-weight:700}
+button::before,.btn::before{content:"";position:absolute;z-index:-1;left:-25%;top:100%;width:150%;height:300%;background:var(--blue);border-radius:42%;transition:top .6s}
+button:hover::before,.btn:hover::before,button.on::before{top:-60%;animation:spin 5s linear infinite}
+button:hover,.btn:hover,button.on{color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+header{position:relative;margin:0 12px;border-radius:36px;overflow:hidden;background:#17105a;color:#fff;min-height:520px;display:flex;align-items:center}
+header canvas{position:absolute;inset:0;width:100%;height:100%}
+header .w{position:relative;width:100%;pointer-events:none;text-shadow:0 2px 18px #0b0636}
+h1{font-size:clamp(2.1rem,7vw,4.6rem);max-width:13ch}
+header p{max-width:44ch;margin:20px 0 28px;font-size:1.1rem}
+header .btn{pointer-events:auto;color:#fff;border-color:#fff;display:inline-block;text-shadow:none}
+section{padding-top:80px}
+.top{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.jar{width:130px;height:130px;border-radius:50%;border:4px solid var(--blue);position:relative;overflow:hidden;flex:none;background:var(--card)}
+.jar i{position:absolute;left:-60%;width:220%;height:220%;top:100%;background:var(--mint);border-radius:43%;animation:spin 7s linear infinite;transition:top 1s}
+.jar span{position:absolute;inset:0;display:grid;place-items:center;font:700 1.5rem Unbounded,sans-serif;text-shadow:0 0 8px var(--card),0 0 8px var(--card)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input,select{background:var(--card);border:2px solid transparent;border-radius:14px;padding:9px 14px;max-width:100%}
+.les{background:var(--card);border-radius:22px;margin-bottom:10px;padding:16px 20px}
+.les summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.les p{color:var(--mut);margin:10px 0}
+.les.done summary{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.box{background:var(--card);border-radius:32px;padding:26px;min-width:0}
+.box h3{margin-bottom:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input[type=color]{width:60px;height:46px;padding:4px}
+input[type=range]{width:100%;accent-color:var(--blue);padding:0}
+#pre{border-radius:20px;padding:22px;font-size:1.15rem;margin:12px 0}
+#type{overflow-wrap:anywhere}
+#opts button{display:block;width:100%;margin:8px 0;text-align:left;border-radius:18px}
+footer{text-align:center;color:var(--mut);padding:70px 20px 30px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="w"><b>Tomchi</b><a href="#darslar">Darslar</a><a href="#lab">Laboratoriya</a><a href="#test">Test</a><button id="theme">Mavzuni almashtirish</button></nav>
+<header><canvas id="c" aria-hidden="true"></canvas><div class="w"><h1>Dizayn suyuqlik kabi moslashadi</h1><p>UX/UI asoslaridan Figma prototipigacha. Sichqonchani yoki barmog‘ingizni yuritib, tomchilarni harakatlantiring.</p><a class="btn" href="#darslar">Darslarni boshlash</a></div></header>
+
+<main class="w">
+<section id="darslar">
+<div class="top"><div class="jar"><i id="water"></i><span id="pct">0%</span></div><div><h2 style="margin:0">Kurs dasturi</h2><p id="stat"></p></div></div>
+<div class="tools" id="filters"><button class="on" data-f="0">Hammasi</button><button data-f="1">I bob: asoslar</button><button data-f="2">II bob: vositalar</button><input id="q" type="search" placeholder="Dars qidirish" aria-label="Dars qidirish"></div>
+<div id="list"></div>
+</section>
+
+<section id="lab">
+<h2>Dizayn laboratoriyasi</h2>
+<div class="two">
+<div class="box"><h3>Rang kontrasti</h3>
+<div class="row"><label>Matn <input type="color" id="fg" value="#ffffff"></label><label>Fon <input type="color" id="bgc" value="#4b35f5"></label><button id="rand">Tasodifiy ranglar</button></div>
+<div id="pre">Yaxshi dizaynni hamma o‘qiy oladi.</div><p id="ratio" aria-live="polite"></p></div>
+<div class="box"><h3>Shrift shkalasi</h3>
+<select id="font" aria-label="Shrift"><option>Unbounded</option><option>Onest</option><option>Georgia</option></select>
+<div class="row"><label style="width:100%">Nisbat: <b id="rv"></b><input type="range" id="sc" min="1.1" max="1.5" step="0.025" value="1.25"></label></div>
+<div id="type"></div></div>
+</div>
+</section>
+
+<section id="test"><h2>Bilimingizni sinang</h2><div class="box"><h3 id="qq"></h3><div id="opts"></div><p id="fb" aria-live="polite"></p><button id="next" hidden>Keyingi savol</button></div></section>
+</main>
+<footer>Tomchi, UX/UI dizaynni amalda o‘rganish uchun.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=[
+[1,'UX va UI dizayn tushunchalari',2,'UX foydalanuvchi tajribasi, UI esa u ko‘radigan interfeys.','Sevimli ilovangizdagi 3 ta qulaylik va 3 ta noqulaylikni yozing.'],
+[1,'Foydalanuvchi tadqiqotlari va ssenariy yaratish',2,'Intervyu, so‘rovnoma, persona va foydalanuvchi yo‘li.','Bitta persona va uning maqsadga yetish ssenariysini tuzing.'],
+[1,'Axure RP va Balsamiq’da wireframe',3,'Rangsiz sxema avval tuzilmani tekshirishga yordam beradi.','Ovqat buyurtma ilovasining 3 ta ekranini chizing.'],
+[1,'Rang, shrift va kompozitsiya',3,'Kontrast, ierarxiya, bo‘sh joy va tekislash.','Pastdagi laboratoriyada kontrasti 4.5 dan yuqori juftlik toping.'],
+[1,'UI kit va dizayn tizimlari',2,'Qayta ishlatiladigan komponentlar va yagona qoidalar.','Tugmaning 4 xil holatini yarating.'],
+[2,'Figma’da interfeys dizayni',3,'Frame, Auto Layout, komponent va uslublar.','Profil ekranini Auto Layout bilan yig‘ing.'],
+[2,'Sketch asoslari: UI elementlar',3,'Artboard, Symbol va vektor shakllar.','Ikonka va kartochka Symbol’ini yarating.'],
+[2,'Figma’da interaktiv prototip',3,'Ekranlarni bog‘lash, o‘tishlar va Smart Animate.','Ro‘yxatdan o‘tish oqimini bosiladigan qiling.'],
+[2,'InVision yordamida prototipni test qilish',2,'Vazifa bering, kuzating, muammolarni yozib boring. InVision xizmati yopilgan, shuning uchun Figma yoki Maze’da mashq qiling.','3 kishiga bitta vazifa berib, natijani solishtiring.'],
+[2,'Adobe Illustrator’da logotip va brend',4,'Vektor logotip, ranglar va brend elementlari.','Logotipning rangli va oq-qora variantini chizing.']];
+let done=[],f=0;
+try{done=JSON.parse(localStorage.getItem('tomchi'))||[]}catch(e){}
+$('list').innerHTML=L.map((l,i)=>`<details class="les"><summary>${i+1}. ${l[1]}</summary><p>${l[3]}</p><p><b>Topshiriq:</b> ${l[4]}</p><p>${l[2]} ta mashg‘ulot</p><button data-i="${i}"></button></details>`).join('');
+const cards=[...document.querySelectorAll('.les')];
+function show(){
+ const q=$('q').value.toLowerCase();
+ cards.forEach((c,i)=>{c.hidden=(f&&L[i][0]!=f)||!L[i][1].toLowerCase().includes(q);const d=done.includes(i);c.classList.toggle('done',d);c.querySelector('button').textContent=d?'Bajarilmagan deb belgilash':'Bajarildi deb belgilash'});
+ const p=done.length*10;$('pct').textContent=p+'%';$('water').style.top=(100-p*1.2)+'%';
+ $('stat').textContent=cards.every(c=>c.hidden)?'Dars topilmadi. Boshqa so‘z yozib ko‘ring.':`${done.length} / ${L.length} dars bajarildi`;
+}
+$('list').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const n=+i;done=done.includes(n)?done.filter(x=>x!=n):[...done,n];try{localStorage.setItem('tomchi',JSON.stringify(done))}catch(e){}show()};
+$('filters').onclick=e=>{if(!e.target.dataset.f)return;f=+e.target.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b==e.target));show()};
+$('q').oninput=show;show();
+
+const lum=h=>[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+function contrast(){const a=$('fg').value,b=$('bgc').value,x=lum(a),y=lum(b),r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);$('pre').style.cssText=`color:${a};background:${b}`;$('ratio').textContent=`Kontrast ${r.toFixed(2)}:1. `+(r>=7?'A’lo (AAA).':r>=4.5?'Yaxshi (AA).':r>=3?'Faqat katta matn uchun.':'O‘qish qiyin, rangni o‘zgartiring.')}
+$('fg').oninput=$('bgc').oninput=contrast;
+$('rand').onclick=()=>{for(const id of['fg','bgc'])$(id).value='#'+Math.floor(Math.random()*16777216).toString(16).padStart(6,'0');contrast()};contrast();
+function type(){const r=+$('sc').value;$('rv').textContent=r.toFixed(3);$('type').innerHTML=[['Sarlavha',3],['Kichik sarlavha',2],['Asosiy matn',0]].map(([t,n])=>`<p style="font-family:'${$('font').value}',serif;font-size:${Math.round(16*r**n)}px">${t}, ${Math.round(16*r**n)}px</p>`).join('')}
+$('sc').oninput=$('font').onchange=type;type();
+
+const Q=[['Wireframe nima uchun kerak?',['Tuzilmani tez tekshirish','Yakuniy ranglarni tanlash','Kod yozish'],0],['Oddiy matn uchun minimal AA kontrasti qancha?',['2:1','4.5:1','10:1'],1],['Persona nima?',['Logotip turi','Animatsiya','Tipik foydalanuvchi obrazi'],2],['Figma’da moslashuvchan joylashuvni nima beradi?',['Auto Layout','Pen tool','Eksport'],0]];
+let n=0,score=0;
+function ask(){$('fb').textContent='';$('next').hidden=true;$('qq').textContent=Q[n][0];$('opts').innerHTML=Q[n][1].map((o,i)=>`<button data-a="${i}">${o}</button>`).join('')}
+$('opts').onclick=e=>{const a=e.target.dataset.a;if(a==null)return;const ok=+a==Q[n][2];score+=ok;[...$('opts').children].forEach(b=>b.disabled=true);e.target.classList.add('on');$('fb').textContent=ok?'To‘g‘ri!':'Noto‘g‘ri. Javob: '+Q[n][1][Q[n][2]];if(n==Q.length-1)$('fb').textContent+=` Natija: ${score}/${Q.length}.`;$('next').textContent=n==Q.length-1?'Qayta boshlash':'Keyingi savol';$('next').hidden=false};
+$('next').onclick=()=>{n=(n+1)%Q.length;if(!n)score=0;ask()};ask();
+
+$('theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+
+// suyuq metaball animatsiyasi
+const c=$('c'),g=c.getContext('webgl');
+if(g){
+const p=g.createProgram();
+[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],
+[g.FRAGMENT_SHADER,`precision mediump float;uniform vec2 r,m;uniform float t;
+void main(){vec2 u=(gl_FragCoord.xy*2.-r)/r.y;float a=r.x/r.y,f=0.;
+for(int i=0;i<7;i++){float k=float(i);vec2 q=vec2(a*.35+a*.55*sin(t*(.17+k*.03)+k*2.1),.75*cos(t*(.23+k*.02)+k*1.7));f+=(.05+.012*k)/dot(u-q,u-q);}
+f+=.09/(dot(u-m,u-m)+.01);
+float s=smoothstep(.9,1.15,f);
+vec3 liq=mix(vec3(.29,.21,.96),vec3(1.,.37,.64),clamp(u.x/a+.3*sin(t*.4+u.y*2.),0.,1.));
+liq=mix(liq,vec3(.24,.9,.76),smoothstep(1.8,4.5,f)*.7);
+vec3 col=mix(vec3(.09,.06,.35)+.12*f*vec3(.3,.2,1.),liq,s);
+col+=.35*(smoothstep(.95,1.15,f)-smoothstep(1.15,1.7,f));
+gl_FragColor=vec4(col,1);}`]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(p,h)});
+g.linkProgram(p);g.useProgram(p);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const U=n=>g.getUniformLocation(p,n),R=U('r'),M=U('m'),T=U('t');
+let tx=.8,ty=0,mx=.8,my=0;
+c.parentNode.onpointermove=e=>{const b=c.getBoundingClientRect();tx=((e.clientX-b.left)*2-b.width)/b.height;ty=(b.height-(e.clientY-b.top)*2)/b.height};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function draw(ms){const w=c.clientWidth,h=c.clientHeight;if(c.width!=w||c.height!=h){c.width=w;c.height=h;g.viewport(0,0,w,h)}mx+=(tx-mx)*.06;my+=(ty-my)*.06;g.uniform2f(R,w,h);g.uniform2f(M,mx,my);g.uniform1f(T,ms/1000+3);g.drawArrays(g.TRIANGLES,0,3);if(!still)requestAnimationFrame(draw)})(0);
+}
+</script>
+</body>
+</html>
